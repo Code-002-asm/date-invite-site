@@ -1,5 +1,5 @@
 // После публикации сайта вставь URL своего Cloudflare Worker в SEND_ENDPOINT.
-const SEND_ENDPOINT = "https://date-invite-api.siymykabdramanov9.workers.dev";
+const SEND_ENDPOINT = "https://date-invite-api.syimykabdramanov9.workers.dev";
 
 const screens = [...document.querySelectorAll(".screen")];
 function showScreen(id){
