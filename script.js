@@ -46,21 +46,51 @@ setupCanvas();
 const answers={invitation:"Да",place:"",date:"",time:"",beard:""};
 document.getElementById("yes-date").addEventListener("click",()=>showScreen("place-screen"));
 
-const noBtn=document.getElementById("no-date");let noMoves=0;
-noBtn.addEventListener("pointerenter",moveNo);noBtn.addEventListener("click",()=>{
-  if(noMoves>=4){showScreen("decline-screen")}
-  else moveNo();
+// Кнопка «Нет»: убегает первые 60 секунд
+const noBtn=document.getElementById("no-date");
+const noHint=document.getElementById("no-hint");
+const noStartTime=Date.now();
+let noTimerFinished=false;
+
+function finishNoTimer(){
+  noTimerFinished=true;
+  noBtn.style.transform="none";
+  noBtn.textContent="Всё-таки нет";
+  noHint.textContent="Теперь можно спокойно отказаться ❤️";
+}
+
+setTimeout(finishNoTimer,60000);
+
+noBtn.addEventListener("pointerenter",()=>{
+  if(!noTimerFinished) moveNo();
 });
+
+noBtn.addEventListener("click",()=>{
+  if(noTimerFinished){
+    showScreen("decline-screen");
+  }else{
+    moveNo();
+  }
+});
+
 function moveNo(){
-  if(noMoves>=4)return;
-  noMoves++;
-  const card=noBtn.closest(".card"), box=card.getBoundingClientRect();
+  if(noTimerFinished)return;
+
+  if(Date.now()-noStartTime>=60000){
+    finishNoTimer();
+    return;
+  }
+
+  const card=noBtn.closest(".card");
+  const box=card.getBoundingClientRect();
+
   const maxX=Math.max(0,Math.min(120,box.width/2-noBtn.offsetWidth/2));
   const maxY=75;
+
   noBtn.style.transform=`translate(${(Math.random()*2-1)*maxX}px, ${(Math.random()*2-1)*maxY}px)`;
-  document.getElementById("no-hint").textContent=noMoves>=4?"Если не хочется — можно спокойно отказаться ❤️":"Ой, не так-то просто поймать эту кнопку 🙈";
-  if(noMoves>=4){noBtn.textContent="Всё-таки нет";noBtn.style.transform="none"}
+  noHint.textContent="Ой, не так-то просто поймать эту кнопку 🙈";
 }
+
 document.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",()=>{
   document.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));
   btn.classList.add("selected");answers.place=btn.dataset.place;document.getElementById("place-next").disabled=false;
