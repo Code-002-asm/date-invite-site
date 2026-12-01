@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1f4">
+  <title>Небольшой сюрприз ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section id="scratch-screen" class="screen active">
+      <div class="glass-wrap">
+        <div class="under-message">
+          <span class="eyebrow">маленький сюрприз</span>
+          <h1>У меня для тебя кое-что есть… ❤️</h1>
+          <p>И это кое-что очень ждёт, когда ты его увидишь.</p>
+        </div>
+        <canvas id="scratch-canvas" aria-label="Проведи пальцем или мышкой, чтобы стереть надпись «Сотри меня»"></canvas>
+        <div class="scratch-hint">Проведи пальцем, чтобы стереть</div>
+      </div>
+    </section>
+
+    <section id="reveal-screen" class="screen">
+      <div class="card reveal-card">
+        <div class="big-heart">♡</div>
+        <p class="eyebrow">сюрприз открыт</p>
+        <h1>У меня для тебя кое-что есть…</h1>
+        <p>Но сначала я хочу кое-что спросить.</p>
+        <button class="primary" data-go="invite-screen">Что такое?</button>
+      </div>
+    </section>
+
+    <section id="invite-screen" class="screen">
+      <div class="card">
+        <div class="big-heart">♥</div>
+        <p class="eyebrow">один важный вопрос</p>
+        <h1>Кажется, нам пора провести время вместе. Пойдёшь со мной на свидание?</h1>
+        <div class="button-row">
+          <button class="primary" id="yes-date">Да! ❤️</button>
+          <button class="secondary" id="no-date">Нет</button>
+        </div>
+        <p class="tiny" id="no-hint" aria-live="polite">Какой бы ни был ответ — всё хорошо ❤️</p>
+      </div>
+    </section>
+
+    <section id="place-screen" class="screen">
+      <div class="card wide">
+        <p class="eyebrow">шаг 1 из 3</p>
+        <h1>Куда отправимся?</h1>
+        <div class="choices">
+          <button class="choice" data-place="В кино"><span>🎬</span><b>В кино</b><small>Посмотрим что-нибудь интересное</small></button>
+          <button class="choice" data-place="В бильярд"><span>🎱</span><b>В бильярд</b><small>Немного игры и веселья</small></button>
+          <button class="choice" data-place="Покушать вместе"><span>🍕</span><b>Покушать вместе</b><small>Просто приятно проведём время</small></button>
+        </div>
+        <button class="primary next" id="place-next" disabled>Далее</button>
+      </div>
+    </section>
+
+    <section id="date-screen" class="screen">
+      <div class="card">
+        <p class="eyebrow">шаг 2 из 3</p>
+        <h1>Когда тебе удобно?</h1>
+        <label class="field-label" for="date">Выбери дату</label>
+        <input id="date" type="date">
+        <label class="field-label" for="time">Выбери время</label>
+        <input id="time" type="time">
+        <button class="primary next" id="date-next">Далее</button>
+        <p class="tiny">Если пока не знаешь — можно будет обсудить дату вместе.</p>
+      </div>
+    </section>
+
+    <section id="beard-screen" class="screen">
+      <div class="card">
+        <p class="eyebrow">шаг 3 из 3</p>
+        <div class="big-heart">🧔</div>
+        <h1>Но ты ведь знаешь, что у меня борода?</h1>
+        <div class="button-row">
+          <button class="primary beard-answer" data-beard="Да">Да ❤️</button>
+          <button class="secondary beard-answer" data-beard="Нет">Нет 😂</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="done-screen" class="screen">
+      <div class="card">
+        <div class="big-heart">♥</div>
+        <p class="eyebrow">вот и всё</p>
+        <h1>Спасибо за ответы! ❤️</h1>
+        <p id="done-message">Я получил твой ответ. Остальное обсудим вместе!</p>
+        <p class="tiny" id="send-status" aria-live="polite">Отправляем ответы…</p>
+      </div>
+    </section>
+
+    <section id="decline-screen" class="screen">
+      <div class="card">
+        <div class="big-heart">♡</div>
+        <h1>Ничего страшного ❤️</h1>
+        <p>Спасибо, что ответила честно. Никакого давления — хорошего тебе дня!</p>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
